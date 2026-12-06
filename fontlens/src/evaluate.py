@@ -109,34 +109,30 @@ def main():
     save_misclassified(X.cpu().numpy(), y, pred, probs.numpy(), classes,
                        C.RESULTS_DIR / "misclassified_examples.png")
 
-    # per-class recall, sorted, for the README
-    recall = np.diag(cm)
-    order = np.argsort(recall)
-    easiest = ", ".join(f"{classes[i]} ({recall[i]:.1%})" for i in order[::-1][:4])
-    hardest = ", ".join(f"{classes[i]} ({recall[i]:.1%})" for i in order[:4])
-    conf = "\n".join(f"| {t} | {p} | {v:.1%} |" for v, t, p in top_confusions(cm, classes))
+    confusions = "\n".join(
+        f"| {actual} | {predicted} | {rate:.2%} |"
+        for rate, actual, predicted in top_confusions(cm, classes)
+    )
 
-    block = f"""Held-out test set: **{len(y):,} images** ({len(y)//n} per font), generated with a different random seed and never seen in training.
+    block = f"""The synthetic test split contains {len(y):,} images.
 
 | Metric | Score |
 |---|---|
-| **Top-1 accuracy** | **{top1:.1%}** (random guess = {1/n:.1%}) |
-| **Top-3 accuracy** | **{top3:.1%}** |
-| Macro F1 | {macro_f1:.3f} |
-| Model | `{ckpt['model']}`, {count_params(model):,} parameters, best epoch {ckpt.get('epoch')} |
+| Top-1 accuracy | {top1:.2%} |
+| Top-3 accuracy | {top3:.2%} |
+| Macro F1 | {macro_f1:.4f} |
+| Model | `{metrics['model']}`, {metrics['params']:,} parameters, best epoch {metrics['best_epoch']} |
 
-- **Easiest fonts:** {easiest}
-- **Hardest fonts:** {hardest}
+[Training curves](results/training_curves.png) · [Confusion matrix](results/confusion_matrix.png) · [Per-font metrics](results/classification_report.txt)"""
 
-**Most common confusions** (share of that font's test images):
+    if confusions:
+        block += f"""
+
+Most common mistakes by share of each true font's test images. [Misclassified crops](results/misclassified_examples.png)
 
 | True font | Predicted as | Rate |
 |---|---|---|
-{conf}
-
-![training curves](results/training_curves.png)
-![confusion matrix](results/confusion_matrix.png)
-![misclassified examples](results/misclassified_examples.png)"""
+{confusions}"""
     update_readme(block)
     print("Saved results/metrics.json, classification_report.txt, confusion_matrix.png, "
           "misclassified_examples.png")
