@@ -1,0 +1,10 @@
+{
+  "model": "resnet",
+  "params": 7768437,
+  "classes": 21,
+  "test_images": 16800,
+  "best_epoch": 40,
+  "top1_accuracy": 0.9987,
+  "top3_accuracy": 1.0,
+  "macro_f1": 0.9987
+}

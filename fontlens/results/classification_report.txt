@@ -1,0 +1,27 @@
+                 precision    recall  f1-score   support
+
+   AnonymousPro      1.000     0.999     0.999       800
+          Anton      1.000     1.000     1.000       800
+   ArchivoBlack      1.000     1.000     1.000       800
+         Bitter      1.000     1.000     1.000       800
+        Caladea      0.999     1.000     0.999       800
+          Cardo      1.000     1.000     1.000       800
+        Carlito      0.997     0.996     0.997       800
+    ComicRelief      1.000     1.000     1.000       800
+    CrimsonText      1.000     1.000     1.000       800
+         DMSans      0.996     0.996     0.996       800
+       FiraSans      0.995     0.999     0.997       800
+        Gelasio      1.000     1.000     1.000       800
+ LiberationMono      0.998     1.000     0.999       800
+ LiberationSans      0.999     0.998     0.998       800
+LiberationSerif      1.000     1.000     1.000       800
+           Lora      1.000     0.999     0.999       800
+     Montserrat      0.999     0.998     0.998       800
+       OpenSans      0.999     0.998     0.998       800
+        Poppins      0.996     0.996     0.996       800
+         Roboto      0.997     0.996     0.997       800
+    SourceSans3      0.998     0.999     0.998       800
+
+       accuracy                          0.999     16800
+      macro avg      0.999     0.999     0.999     16800
+   weighted avg      0.999     0.999     0.999     16800
